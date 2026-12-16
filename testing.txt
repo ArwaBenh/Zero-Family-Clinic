@@ -1,0 +1,27 @@
+Testing – Zero Family Clinic
+
+What I tested:
+I tested the patient form and the clinician dashboard using fake patient information.
+
+What worked:
+-The form opened correctly.
+-I filled in the form and submitted it.
+-The success message appeared.
+-The patient information appeared in the dashboard.
+-The weight-loss alert worked.
+-The information was displayed in different sections.
+
+Problems I noticed:
+1.Some test dates were not realistic.
+2.Some patient information was unclear.
+3.The form mentioned localStorage, but the application uses Flask and SQLite.
+4.The water intake field accepted zero.
+
+What I can improve:
+-Use more realistic test information.
+-Correct the storage message.
+-Make the patient information clearer.
+-Improve the form validation.
+
+Conclusion:
+The main features work correctly. The patient can submit a form, and the dietitian can view the information

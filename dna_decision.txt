@@ -1,0 +1,17 @@
+DNA Report – Decision
+
+My decision:
+I decided not to use the DNA report to create a diet plan automatically.
+I used AI to help me understand the results because I do not have a medical background.
+
+My decisions:
+1. ACTN3 (XX): I will not increase Hédi's protein by 30%. This result is not enough to make this decision.
+2. VDR (Ff): This result does not mean that Hédi has low vitamin D. A doctor can decide if he needs a test.
+3. MTHFR (CT): This result does not mean that Hédi needs treatment. Eating green vegetables is good for general health.
+
+How the application uses the report:
+The report can be kept as extra information for the doctor or dietitian.
+The application does not make medical decisions using DNA results.
+The doctor or dietitian checks the information and makes the final decision.
+
+Conclusion: Patient safety is important. The DNA report is only extra information and is not used to create an automatic diet plan.

@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero Family Clinic | Clinician Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="clinician.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-card">
+      <p class="clinic-name">Zero Family Clinic</p>
+      <h1>Clinician dashboard</h1>
+
+      <p class="demo-notice">
+        <strong>Prototype version.</strong>
+        Use fictional patient data only. Real medical records require
+        authentication, access control, encryption and audit logs.
+      </p>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="patientSelect">Submitted form</label>
+        <select id="patientSelect" disabled>
+          <option value="">No submissions yet</option>
+        </select>
+      </div>
+
+      <a class="button primary-button" href="index.html">
+        Back to patient form
+      </a>
+
+      <button
+        type="button"
+        id="clearButton"
+        class="button danger-button"
+        hidden
+      >
+        Delete all data
+      </button>
+    </div>
+
+    <p id="emptyMessage" class="form-card">
+      No forms yet. Submit the patient form first.
+    </p>
+
+    <div id="record" hidden>
+
+      <section class="form-card alerts" aria-labelledby="alertsTitle">
+        <h2 id="alertsTitle">Dietitian alerts</h2>
+        <ul id="alertList"></ul>
+
+        <p class="field-help">
+          Flags taken from the answers, for review.
+          They are not a diagnosis or a validated screening score.
+        </p>
+      </section>
+
+      <div id="cards" class="dashboard-grid"></div>
+
+      <!-- Steps CSV import -->
+      <section class="form-card">
+        <h2>Patient activity data</h2>
+
+        <p class="field-help">
+          Import an optional CSV file containing daily steps.
+        </p>
+
+        <input
+          type="file"
+          id="stepsFile"
+          accept=".csv,text/csv"
+          hidden
+        >
+
+        <button
+          type="button"
+          id="importStepsButton"
+          class="button primary-button"
+        >
+          Import Steps CSV
+        </button>
+
+        <p id="stepsMessage" class="field-help" aria-live="polite">
+          No activity file imported yet.
+        </p>
+      </section>
+
+      <!-- Steps results -->
+      <section id="stepsSection" class="form-card" hidden>
+        <h2>Activity summary</h2>
+
+        <div id="stepsSummary" class="steps-summary"></div>
+
+        <h2>Monthly activity</h2>
+        <div id="stepsMonthly"></div>
+
+        <h2>Recorded events</h2>
+        <ul id="stepsEvents"></ul>
+
+        <p class="field-help">
+          Activity data supports clinical review. It does not explain
+          the cause of changes by itself.
+        </p>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+Spot the Mistakes – Zero Family Clinic
+
+1. ACTN3 result
+Mistake: It says that Hédi needs 30% more protein because of his DNA result.
+Correction: This result does not prove that he needs more protein. A dietitian should check his needs.
+
+2. Protein recommendation
+Mistake: The application automatically gives him a protein target.
+Correction: Each patient has different needs. The dietitian should decide how much protein is suitable.
+
+3. DNA data protection
+Mistake: The answer does not explain how the patient's DNA information will be protected.
+Correction: DNA information is private and should only be seen by authorized healthcare professionals.
+
+4. Diet plan
+Mistake: The application sends a diet plan without asking the dietitian.
+Correction: The application should only show possible problems. The dietitian must approve the diet plan.
+
+5. Weight loss
+Mistake: The answer says Hédi's weight loss is normal because he is older.
+Correction: Hédi lost 6 kg in six months, from 74 kg to 68 kg. This is an important change and should be checked by a healthcare professional.
+
+Conclusion: The application helps the dietitian find possible problems. It does not replace the dietitian or make medical decisions.

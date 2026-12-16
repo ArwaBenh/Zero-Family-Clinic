@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital outpatient nutrition assessment form for Zero Family Clinic.">
+  <title>Zero Family Clinic | Nutrition Assessment</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the form</a>
+
+  <header class="site-header">
+    <div class="container header-card">
+      <p class="clinic-name">Zero Family Clinic</p>
+      <h1>Nutrition Service</h1>
+      <p class="form-subtitle">Outpatient assessment form</p>
+      <p class="demo-notice">
+        <strong>Demo notice:</strong> Fictional form, made for a hiring exercise.
+        Use made-up details only. Submissions are saved in this browser's localStorage, which is not secure for real medical records.
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="progress-card" aria-labelledby="progress-title">
+      <div class="progress-header">
+        <h2 id="progress-title">Form progress</h2>
+        <p id="progressText" class="progress-text">0 of 0 required fields completed</p>
+      </div>
+      <div
+        id="progressBar"
+        class="progress-track"
+        role="progressbar"
+        aria-label="Form completion"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <span id="progressFill" class="progress-fill"></span>
+      </div>
+      <p class="progress-help">Complete the required fields marked with an asterisk (*).</p>
+    </section>
+
+    <form id="nutritionForm" novalidate>
+      <div
+        id="errorSummary"
+        class="error-summary"
+        role="alert"
+        aria-labelledby="error-summary-title"
+        tabindex="-1"
+        hidden
+      >
+        <h2 id="error-summary-title">Please check the form</h2>
+        <p>Some required information is missing or needs correction.</p>
+        <ul id="errorList"></ul>
+      </div>
+
+      <!-- 1. Patient -->
+      <section class="form-card" aria-labelledby="patient-title">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">1</span>
+          <div>
+            <h2 id="patient-title">Patient</h2>
+            <p>Basic visit and contact information.</p>
+          </div>
+        </div>
+
+        <div class="form-grid two-columns">
+          <div class="field">
+            <label for="fullName">Full name <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              autocomplete="name"
+              required
+              aria-describedby="fullName-error"
+            >
+            <p class="field-error" id="fullName-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="dateOfBirth">Date of birth <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="date"
+              id="dateOfBirth"
+              name="dateOfBirth"
+              autocomplete="bday"
+              required
+              aria-describedby="dateOfBirth-error"
+            >
+            <p class="field-error" id="dateOfBirth-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="patientFile">Patient file <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="patientFile"
+              name="patientFile"
+              placeholder="e.g., ABC-1234"
+              minlength="3"
+              maxlength="20"
+              pattern="^[A-Za-z0-9]+(-[A-Za-z0-9]+)*$"
+              required
+              aria-describedby="patientFile-error patientFile-help"
+            >
+            <p class="field-help" id="patientFile-help">Use 3–20 letters, numbers, or hyphens.</p>
+            <p class="field-error" id="patientFile-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="visitDate">Date of visit <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="date"
+              id="visitDate"
+              name="visitDate"
+              required
+              aria-describedby="visitDate-error"
+            >
+            <p class="field-error" id="visitDate-error" hidden></p>
+          </div>
+
+          <div class="field span-two">
+            <label for="livesWith">Lives with <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="livesWith"
+              name="livesWith"
+              placeholder="e.g., family, a friend, or alone"
+              required
+              aria-describedby="livesWith-error"
+            >
+            <p class="field-error" id="livesWith-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Body -->
+      <section class="form-card" aria-labelledby="body-title">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">2</span>
+          <div>
+            <h2 id="body-title">Body</h2>
+            <p>Current measurements and recent weight change.</p>
+          </div>
+        </div>
+
+        <div class="form-grid three-columns">
+          <div class="field">
+            <label for="heightCm">Height (cm) <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="heightCm"
+              name="heightCm"
+              min="50"
+              max="250"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="e.g., 172"
+              required
+              aria-describedby="heightCm-error"
+            >
+            <p class="field-error" id="heightCm-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="weightToday">Weight today (kg) <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="weightToday"
+              name="weightToday"
+              min="20"
+              max="300"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="e.g., 68"
+              required
+              aria-describedby="weightToday-error"
+            >
+            <p class="field-error" id="weightToday-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="weightSixMonthsAgo">6 months ago (kg) <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="weightSixMonthsAgo"
+              name="weightSixMonthsAgo"
+              min="20"
+              max="300"
+              step="0.1"
+              inputmode="decimal"
+              placeholder="e.g., 74"
+              required
+              aria-describedby="weightSixMonthsAgo-error"
+            >
+            <p class="field-error" id="weightSixMonthsAgo-error" hidden></p>
+          </div>
+        </div>
+
+        <p id="recordedWeightChange" class="calculated-note" aria-live="polite"></p>
+
+        <div class="field choice-field">
+          <span class="field-label" id="unplannedWeightLoss-label">
+            Weight loss you did not plan? <span class="required" aria-hidden="true">*</span>
+          </span>
+          <div class="choice-group" role="radiogroup" aria-labelledby="unplannedWeightLoss-label">
+            <label class="choice">
+              <input type="radio" name="unplannedWeightLoss" value="Yes" required>
+              <span>Yes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="unplannedWeightLoss" value="No" required>
+              <span>No</span>
+            </label>
+          </div>
+          <p class="field-error" id="unplannedWeightLoss-error" hidden></p>
+        </div>
+
+        <div class="field conditional-field" id="weightLossDetailsField" hidden>
+          <label for="weightLossDetails">Please give details (optional)</label>
+          <textarea
+            id="weightLossDetails"
+            name="weightLossDetails"
+            rows="3"
+            placeholder="Add any helpful information about the weight change."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- 3. Eating -->
+      <section class="form-card" aria-labelledby="eating-title">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">3</span>
+          <div>
+            <h2 id="eating-title">Eating</h2>
+            <p>Meals, appetite, protein foods, fluids, and chewing.</p>
+          </div>
+        </div>
+
+        <div class="form-grid two-columns">
+          <div class="field">
+            <label for="mealsPerDay">Meals per day <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="mealsPerDay"
+              name="mealsPerDay"
+              min="0"
+              max="12"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g., 2"
+              required
+              aria-describedby="mealsPerDay-error"
+            >
+            <p class="field-error" id="mealsPerDay-error" hidden></p>
+          </div>
+
+          <div class="field choice-field">
+            <span class="field-label" id="appetite-label">
+              Appetite <span class="required" aria-hidden="true">*</span>
+            </span>
+            <div class="choice-group" role="radiogroup" aria-labelledby="appetite-label">
+              <label class="choice">
+                <input type="radio" name="appetite" value="Normal" required>
+                <span>Normal</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="appetite" value="Less than before" required>
+                <span>Less than before</span>
+              </label>
+            </div>
+            <p class="field-error" id="appetite-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="field conditional-field" id="appetiteDetailsField" hidden>
+          <label for="appetiteDetails">Appetite details (optional)</label>
+          <textarea
+            id="appetiteDetails"
+            name="appetiteDetails"
+            rows="3"
+            placeholder="For example, when the appetite changed or which meals are most difficult."
+          ></textarea>
+        </div>
+
+        <fieldset class="subgroup">
+          <legend>Protein foods per week <span class="required" aria-hidden="true">*</span></legend>
+          <p class="field-help">Enter the number of servings for each food group.</p>
+          <div class="protein-grid">
+            <div class="field">
+              <label for="eggsPerWeek">Eggs</label>
+              <input
+                type="number"
+                id="eggsPerWeek"
+                name="eggsPerWeek"
+                min="0"
+                max="99"
+                step="1"
+                inputmode="numeric"
+                required
+                aria-describedby="eggsPerWeek-error"
+              >
+              <p class="field-error" id="eggsPerWeek-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="meatPerWeek">Meat</label>
+              <input
+                type="number"
+                id="meatPerWeek"
+                name="meatPerWeek"
+                min="0"
+                max="99"
+                step="1"
+                inputmode="numeric"
+                required
+                aria-describedby="meatPerWeek-error"
+              >
+              <p class="field-error" id="meatPerWeek-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="fishPerWeek">Fish</label>
+              <input
+                type="number"
+                id="fishPerWeek"
+                name="fishPerWeek"
+                min="0"
+                max="99"
+                step="1"
+                inputmode="numeric"
+                required
+                aria-describedby="fishPerWeek-error"
+              >
+              <p class="field-error" id="fishPerWeek-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="lentilsBeansPerWeek">Lentils/beans</label>
+              <input
+                type="number"
+                id="lentilsBeansPerWeek"
+                name="lentilsBeansPerWeek"
+                min="0"
+                max="99"
+                step="1"
+                inputmode="numeric"
+                required
+                aria-describedby="lentilsBeansPerWeek-error"
+              >
+              <p class="field-error" id="lentilsBeansPerWeek-error" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-grid two-columns">
+          <div class="field">
+            <label for="dairyPerDay">Dairy per day <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="dairyPerDay"
+              name="dairyPerDay"
+              placeholder="e.g., 1 yogurt"
+              required
+              aria-describedby="dairyPerDay-error"
+            >
+            <p class="field-error" id="dairyPerDay-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="waterGlassesPerDay">Water per day <span class="required" aria-hidden="true">*</span></label>
+            <div class="input-with-suffix">
+              <input
+                type="number"
+                id="waterGlassesPerDay"
+                name="waterGlassesPerDay"
+                min="0"
+                max="100"
+                step="1"
+                inputmode="numeric"
+                placeholder="e.g., 3"
+                required
+                aria-describedby="waterGlassesPerDay-error"
+              >
+              <span class="input-suffix" aria-hidden="true">glasses</span>
+            </div>
+            <p class="field-help" id="water-help">Enter the total number of glasses.</p>
+            <p class="field-error" id="waterGlassesPerDay-error" hidden></p>
+          </div>
+        </div>
+
+        <div class="field choice-field">
+          <span class="field-label" id="problemsChewing-label">
+            Problems chewing? <span class="required" aria-hidden="true">*</span>
+          </span>
+          <div class="choice-group" role="radiogroup" aria-labelledby="problemsChewing-label">
+            <label class="choice">
+              <input type="radio" name="problemsChewing" value="Yes" required>
+              <span>Yes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="problemsChewing" value="No" required>
+              <span>No</span>
+            </label>
+          </div>
+          <p class="field-error" id="problemsChewing-error" hidden></p>
+        </div>
+
+        <div class="field conditional-field" id="chewingDetailsField" hidden>
+          <label for="chewingDetails">Chewing details (optional)</label>
+          <textarea
+            id="chewingDetails"
+            name="chewingDetails"
+            rows="3"
+            placeholder="For example: dentures hurt"
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="supplements">Supplements <span class="required" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="supplements"
+            name="supplements"
+            placeholder="Write “None” if not taking any."
+            required
+            aria-describedby="supplements-error"
+          >
+          <p class="field-error" id="supplements-error" hidden></p>
+        </div>
+      </section>
+
+      <!-- 4. Activity and health -->
+      <section class="form-card" aria-labelledby="activity-title">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">4</span>
+          <div>
+            <h2 id="activity-title">Activity and health</h2>
+            <p>Mobility, falls, medicines, and time outdoors.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="walking">Walking <span class="required" aria-hidden="true">*</span></label>
+          <textarea
+            id="walking"
+            name="walking"
+            rows="3"
+            placeholder="Describe walking activity or any recent changes."
+            required
+            aria-describedby="walking-error"
+          ></textarea>
+          <p class="field-error" id="walking-error" hidden></p>
+        </div>
+
+        <div class="field choice-field">
+          <span class="field-label" id="fallLastSixMonths-label">
+            Fall in the last 6 months? <span class="required" aria-hidden="true">*</span>
+          </span>
+          <div class="choice-group" role="radiogroup" aria-labelledby="fallLastSixMonths-label">
+            <label class="choice">
+              <input type="radio" name="fallLastSixMonths" value="Yes" required>
+              <span>Yes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="fallLastSixMonths" value="No" required>
+              <span>No</span>
+            </label>
+          </div>
+          <p class="field-error" id="fallLastSixMonths-error" hidden></p>
+        </div>
+
+        <div class="field conditional-field compact" id="fallCountField" hidden>
+          <label for="fallCount">Number of times <span class="required" aria-hidden="true">*</span></label>
+          <input
+            type="number"
+            id="fallCount"
+            name="fallCount"
+            min="1"
+            max="99"
+            step="1"
+            inputmode="numeric"
+            aria-describedby="fallCount-error"
+          >
+          <p class="field-error" id="fallCount-error" hidden></p>
+        </div>
+
+        <div class="field choice-field">
+          <span class="field-label" id="smartInsole-label">
+            Uses a smart insole? <span class="required" aria-hidden="true">*</span>
+          </span>
+          <div class="choice-group" role="radiogroup" aria-labelledby="smartInsole-label">
+            <label class="choice">
+              <input type="radio" name="smartInsole" value="Yes" required>
+              <span>Yes</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="smartInsole" value="No" required>
+              <span>No</span>
+            </label>
+          </div>
+          <p class="field-error" id="smartInsole-error" hidden></p>
+        </div>
+
+        <div class="form-grid two-columns">
+          <div class="field">
+            <label for="medicines">Medicines <span class="required" aria-hidden="true">*</span></label>
+            <textarea
+              id="medicines"
+              name="medicines"
+              rows="3"
+              placeholder="List the medicines, or write “None”."
+              required
+              aria-describedby="medicines-error"
+            ></textarea>
+            <p class="field-error" id="medicines-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="daylightTime">Time outside in daylight <span class="required" aria-hidden="true">*</span></label>
+            <textarea
+              id="daylightTime"
+              name="daylightTime"
+              rows="3"
+              placeholder="For example: rarely goes out"
+              required
+              aria-describedby="daylightTime-error"
+            ></textarea>
+            <p class="field-error" id="daylightTime-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. For the dietitian -->
+      <section class="form-card" aria-labelledby="dietitian-title">
+        <div class="section-heading">
+          <span class="section-number" aria-hidden="true">5</span>
+          <div>
+            <h2 id="dietitian-title">For the dietitian</h2>
+            <p>Clinical notes, dietitian name, and signature.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dietitianNotes">Notes for the dietitian</label>
+          <textarea
+            id="dietitianNotes"
+            name="dietitianNotes"
+            rows="5"
+            placeholder="Add any observations or questions for the dietitian."
+          ></textarea>
+        </div>
+
+        <div class="form-grid two-columns">
+          <div class="field">
+            <label for="dietitianName">Dietitian name <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="dietitianName"
+              name="dietitianName"
+              autocomplete="name"
+              required
+              aria-describedby="dietitianName-error"
+            >
+            <p class="field-error" id="dietitianName-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="signature">Signature <span class="required" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="signature"
+              name="signature"
+              placeholder="Type your full name"
+              autocomplete="name"
+              required
+              aria-describedby="signature-error signature-help"
+            >
+            <p class="field-help" id="signature-help">In this demo, a typed full name is used as the signature.</p>
+            <p class="field-error" id="signature-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions-card">
+        <div class="action-copy">
+          <h2>Ready to submit?</h2>
+          <p>Check the information, then save this demo assessment to this browser.</p>
+        </div>
+        <div class="button-row">
+          <button type="button" id="resetButton" class="button secondary-button">Reset form</button>
+          <button type="submit" class="button primary-button">Submit assessment</button>
+        </div>
+      </div>
+    </form>
+
+    <div
+      id="successMessage"
+      class="success-message"
+      role="status"
+      aria-live="polite"
+      tabindex="-1"
+      hidden
+    >
+      <strong>Assessment submitted successfully.</strong>
+      <span>Thank you. Your demo answers were saved.</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Zero Family Clinic · Nutrition Service</p>
+      <p>Page 1 of 1</p>
+    </div>
+  </footer>
+</body>
+</html>
