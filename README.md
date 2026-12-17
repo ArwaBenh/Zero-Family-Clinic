@@ -45,11 +45,6 @@ Ouvrir le terminal dans le dossier du projet et exécuter :
 pip install flask flask-cors
 ```
 
-Si le projet contient un fichier `requirements.txt`, exécuter plutôt :
-
-```bash
-pip install -r requirements.txt
-```
 
 ## 5. Lancer le projet
 
